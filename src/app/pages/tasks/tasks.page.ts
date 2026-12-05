@@ -18,6 +18,7 @@ import {
 
 import { TaskFormModal } from '../../components/task-form.modal';
 import { TaskItemComponent } from '../../components/task-item.component';
+import { UpcomingModal, countUpcoming } from '../../components/upcoming.modal';
 import { AuthService } from '../../core/auth.service';
 import { DataService } from '../../core/data.service';
 import type { Priority, Task } from '../../core/models';
@@ -79,6 +80,9 @@ export class TasksPage {
     const progress = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
     return { completed, pending, thisWeek, progress };
   });
+
+  /** Número que se muestra sobre la campana. */
+  readonly upcomingCount = computed(() => countUpcoming(this.data.tasks()));
 
   readonly filtered = computed(() => {
     const q = this.search().trim().toLowerCase();
@@ -158,8 +162,14 @@ export class TasksPage {
     void this.nav.navigateForward(['/tabs/tasks', task.id]);
   }
 
-  openReminders(): void {
-    void this.nav.navigateForward('/tabs/profile/settings');
+  /** Abre el panel de tareas próximas a vencer. */
+  async openUpcoming(): Promise<void> {
+    const modal = await this.modal.create({
+      component: UpcomingModal,
+      breakpoints: [0, 0.6, 1],
+      initialBreakpoint: 0.6,
+    });
+    await modal.present();
   }
 
   async newTask(): Promise<void> {

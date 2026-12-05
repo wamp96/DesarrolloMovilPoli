@@ -14,7 +14,7 @@ import { isValidEmail } from '../../core/utils';
   template: `
     <ion-content class="auth">
       <div class="auth__hero">
-        <div class="auth__logo">G</div>
+        <img class="auth__logo" src="assets/icon/logo-white.svg" alt="GestU" />
         <h1>Bienvenido a GestU</h1>
         <p>Inicia sesión para ver tus tareas</p>
       </div>

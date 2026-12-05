@@ -2,6 +2,7 @@ import type { WritableSignal } from '@angular/core';
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 
 import { AuthService } from './auth.service';
+import type { RestoredData } from './backup';
 import type { CalendarEvent, Subject, Task } from './models';
 import { NotificationService } from './notification.service';
 import { StorageService } from './storage.service';
@@ -199,6 +200,14 @@ export class DataService {
     this._tasks.set([]);
     this._events.set([]);
     await this.notifications.reschedule([], [], undefined);
+  }
+
+  /** Reemplaza los datos del usuario actual por los de un respaldo ya validado (RF-10). */
+  async replaceAllForCurrentUser(data: RestoredData): Promise<void> {
+    await this.saveAll(SUBJECTS_KEY, this._subjects, data.subjects);
+    await this.saveAll(TASKS_KEY, this._tasks, data.tasks);
+    await this.saveAll(EVENTS_KEY, this._events, data.events);
+    await this.syncReminders();
   }
 
   /** Reprograma los recordatorios según las tareas y ajustes actuales (RF-08). */

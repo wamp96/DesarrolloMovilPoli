@@ -12,8 +12,11 @@
         <span>{{ greeting }},</span>
         <strong>{{ auth.user()?.name }}</strong>
       </div>
-      <ion-button class="hero__bell" fill="clear" (click)="openReminders()" aria-label="Recordatorios">
+      <ion-button class="hero__bell" fill="clear" (click)="openUpcoming()" aria-label="Próximas a vencer">
         <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+        @if (upcomingCount() > 0) {
+        <span class="hero__badge">{{ upcomingCount() > 9 ? '9+' : upcomingCount() }}</span>
+        }
       </ion-button>
     </div>
     <h1>Mis tareas</h1>

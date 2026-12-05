@@ -11,7 +11,7 @@ import { AuthService } from '../../core/auth.service';
   template: `
     <ion-content class="splash">
       <div class="splash__center">
-        <div class="splash__logo">G</div>
+        <img class="splash__logo" src="assets/icon/logo-white.svg" alt="GestU" />
         <h1>GestU</h1>
         <p>Organiza tus tareas universitarias</p>
         <ion-spinner name="crescent"></ion-spinner>
