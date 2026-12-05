@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { IonApp, IonRouterOutlet } from '@ionic/angular';
+import { Component, inject } from '@angular/core';
+import { IonApp, IonRouterOutlet, NavController } from '@ionic/angular';
+
+import { NotificationService } from './core/notification.service';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +9,9 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent {
-  constructor() {}
+  constructor() {
+    const nav = inject(NavController);
+    // Al tocar un recordatorio (RF-08), abre el detalle de la tarea.
+    inject(NotificationService).listenForTaps((taskId) => void nav.navigateForward(['/tabs/tasks', taskId]));
+  }
 }
